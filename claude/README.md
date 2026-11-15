@@ -7,7 +7,7 @@ This folder stores Claude-related setup, customizations, and usage notes so I ca
 - `settings.json`: canonical Claude CLI settings to reuse across devices.
 - `CLAUDE.md`: repository-managed source for global Claude instructions.
 - Plugins index: [`claude/plugins/README.md`](plugins/README.md)
-- Skills index: [`claude/skills/README.md`](skills/README.md)
+- Shared skills index: [`skills/README.md`](../skills/README.md)
 - Rules index: [`claude/rules/README.md`](rules/README.md)
 - Notes for software in my Claude Pro setup:
   - Claude CLI
@@ -48,14 +48,19 @@ ls -la ~/.claude
 # Should show -> .../SynologyDrive-home/.claude
 ```
 
-7. Run Claude Code. Settings, skills, memories, and `CLAUDE.md` are now synced automatically across all Synology Drive machines.
-8. Install MCP servers — these are stored in `~/.claude.json` (personal, not synced) and must be re-run on each machine:
+7. Install MCP servers — these are stored in `~/.claude.json` (personal, not synced) and must be re-run on each machine:
    ```bash
    npx ctx7 setup
    ```
    When prompted: CLI + Skills → log in → Claude Code. See [Plugins and MCP servers](#plugins-and-mcp-servers) for the full list.
+8. Install the repository's shared skills:
+   ```bash
+   ./scripts/install-skills.sh --harness all --scope user
+   ```
+   Claude's skills are stored in the Synology-backed `~/.claude/skills/`; Copilot and Codex skills are installed to this machine's user directories. If Context7 installed a different `find-docs` version, review it before rerunning with `--force`.
+9. Run Claude Code. Settings, memories, and `CLAUDE.md` are synced through the `~/.claude` symlink.
 
-> `sync-skills.sh` is **not needed** on Synology Drive machines — the symlink keeps everything current.
+> Run the shared skills installer after cloning or updating this repository. The `~/.claude` symlink keeps the installed Claude copies available across Synology Drive machines.
 
 ---
 
@@ -65,32 +70,40 @@ ls -la ~/.claude
 2. Install Claude CLI using the official quickstart guide.
 3. Install the Claude extension from the Chrome Web Store.
 4. Clone this repository.
-5. Sync repository-managed Claude assets (global `CLAUDE.md`, skills, settings) into `~/.claude`:
+5. Sync repository-managed global Claude instructions and plugins into `~/.claude`:
 
 ```bash
 cp claude/settings.json ~/.claude/settings.json
-./claude/sync-skills.sh "$HOME/.claude"
+./claude/sync-global-assets.sh "$HOME/.claude"
 ```
 
-6. Verify:
+6. Install MCP servers — these are stored in `~/.claude.json` (personal, not synced) and must be re-run on each machine:
+   ```bash
+   npx ctx7 setup
+   ```
+   When prompted: CLI + Skills → log in → Claude Code. See [Plugins and MCP servers](#plugins-and-mcp-servers) for the full list.
+
+7. Install the shared skills to the desired harnesses:
+
+```bash
+./scripts/install-skills.sh --harness all --scope user
+```
+
+8. Verify:
 
 ```bash
 cat ~/.claude/CLAUDE.md
 ls -la ~/.claude/skills
 ```
 
-7. Install MCP servers — these are stored in `~/.claude.json` (personal, not synced) and must be re-run on each machine:
-   ```bash
-   npx ctx7 setup
-   ```
-   When prompted: CLI + Skills → log in → Claude Code. See [Plugins and MCP servers](#plugins-and-mcp-servers) for the full list.
-8. Re-run `sync-skills.sh` whenever skills or `CLAUDE.md` change in the repo:
+9. Re-run the appropriate command when sources change:
 
 ```bash
-./claude/sync-skills.sh "$HOME/.claude"
+./scripts/install-skills.sh --harness all --scope user --force
+./claude/sync-global-assets.sh "$HOME/.claude"
 ```
 
-> Note: memories (stored in `~/.claude/projects/*/memory/`) are **not synced** on this path. Only skills and `CLAUDE.md` are kept current.
+> Note: memories (stored in `~/.claude/projects/*/memory/`) are **not synced** on this path.
 
 ## Plugins and MCP servers
 
@@ -109,7 +122,7 @@ When prompted:
 - Agent → **Claude Code**
 
 This installs two things into `~/.claude/`:
-- `skills/find-docs/` — skill that triggers doc lookups → [claude/skills/find-docs](skills/find-docs/SKILL.md)
+- `skills/find-docs/` — Context7's skill for doc lookups; the repository-managed source is [`skills/find-docs/SKILL.md`](../skills/find-docs/SKILL.md)
 - `rules/context7.md` — rule that tells Claude when and how to use it → [claude/rules/context7.md](rules/context7.md)
 
 See [claude/rules/README.md](rules/README.md) for an explanation of what rules are and how they differ from `CLAUDE.md`.
@@ -126,7 +139,9 @@ claude mcp list
 
 **Scope:** Global — install once, available in all projects.
 
-> See also: [Beginner tutorial reference §Context7](claude-code-beginner-tutorial-reference.md), [skills/find-docs](skills/find-docs/SKILL.md), and [Context7 CLI reference](https://context7.com/docs/clients/cli#query-library-documentation).
+> If `npx ctx7 setup` has already installed a different `find-docs` skill, the repository installer will report a conflict rather than overwrite it; review the versions before using `--force`.
+>
+> See also: [Beginner tutorial reference §Context7](claude-code-beginner-tutorial-reference.md), [shared find-docs skill](../skills/find-docs/SKILL.md), and [Context7 CLI reference](https://context7.com/docs/clients/cli#query-library-documentation).
 
 ---
 
@@ -224,6 +239,8 @@ Context audit reference (baseline + cleanup workflow): [claude/claude-code-conte
 Elephant-Goldfish Model reference (Google's spec-driven plan → review → drift workflow): [claude-code-elephant-goldfish-model-reference.md](claude-code-elephant-goldfish-model-reference.md)
 
 Cloud software factory reference (Warp: sandboxed, code-defined, self-improving agent pipelines for teams): [cloud-software-factory-warp-reference.md](cloud-software-factory-warp-reference.md)
+
+Trust pyramid reference (lint rules, architecture and verification so agents can merge their own PRs): [all-code-is-slop-trust-pyramid-reference.md](all-code-is-slop-trust-pyramid-reference.md)
 
 These notes are based on the video highlights and should be treated as workflow guidance. For command availability and current behavior, verify in Claude Code with `/help`.
 

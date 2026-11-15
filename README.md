@@ -73,12 +73,13 @@ I now use Claude Pro across multiple surfaces (CLI, macOS app, and Chrome extens
 - Context audit reference (baseline + cleanup workflow): [`claude/claude-code-context-audit-reference.md`](claude/claude-code-context-audit-reference.md)
 - Elephant-Goldfish Model reference (spec-driven plan → review → drift workflow): [`claude/claude-code-elephant-goldfish-model-reference.md`](claude/claude-code-elephant-goldfish-model-reference.md)
 - Cloud software factory reference (Warp: sandboxed, code-defined, self-improving agent pipelines): [`claude/cloud-software-factory-warp-reference.md`](claude/cloud-software-factory-warp-reference.md)
+- Trust pyramid reference (lint rules, architecture and verification so agents can merge their own PRs): [`claude/all-code-is-slop-trust-pyramid-reference.md`](claude/all-code-is-slop-trust-pyramid-reference.md)
 - Plugins index and guides: [`claude/plugins/README.md`](claude/plugins/README.md)
 - Codex plugin guide: [`claude/plugins/codex-chatgpt.md`](claude/plugins/codex-chatgpt.md)
-- Skills index and portability guide: [`claude/skills/README.md`](claude/skills/README.md)
+- Shared agent skills and installer: [`skills/README.md`](skills/README.md)
 - Rules index (global session behaviors): [`claude/rules/README.md`](claude/rules/README.md)
 
-## Codex skills
+## Shared agent skills
 
-- Repository-managed Codex skills: [`codex/skills/`](codex/skills/README.md)
-- Toilet paper purchase value calculator skill: [`codex/skills/toilet-paper-value/SKILL.md`](codex/skills/toilet-paper-value/SKILL.md)
+- Canonical skills for Claude, Codex, and Copilot: [`skills/`](skills/README.md)
+- Install skills into personal or workspace discovery paths: [`scripts/install-skills.sh`](scripts/install-skills.sh)

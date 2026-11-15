@@ -197,6 +197,7 @@ Tactical vs strategic:
 - [`claude-code-advanced-course-reference.md`](claude-code-advanced-course-reference.md)
 - [`claude-code-token-hacks-reference.md`](claude-code-token-hacks-reference.md)
 - [`claude-code-limits-optimization-reference.md`](claude-code-limits-optimization-reference.md)
+- [`all-code-is-slop-trust-pyramid-reference.md`](all-code-is-slop-trust-pyramid-reference.md): the codebase foundations (lint, architecture, verification) to put in place before building a factory
 
 ## Notes and caveats
 

@@ -3,7 +3,7 @@ name: claude-youtube-summarize
 description: "Use when converting a full YouTube video or course into a complete markdown reference with chapter coverage, prerequisites, feature guidance, when-to-use advice, examples, and overlap-aware merge updates to existing repo docs."
 ---
 
-# Claude YouTube Summarize
+# YouTube Course Summarize
 
 ## Purpose
 
@@ -24,13 +24,11 @@ Convert a YouTube course into a practical repository reference document that is 
 
 ## Output routing rules
 
-Choose the target path based on what the video is primarily about:
-
-- Put summaries in `claude/plugins/` when the video is dedicated to a single plugin or a plugin-specific workflow.
-- Put summaries in `claude/skills/` when the video is dedicated to a single skill or a skill-specific workflow.
-- Put summaries in `claude/` for general Claude setup, workflow, or course videos that are not centered on one plugin or skill.
-
-If a video meaningfully spans multiple topics, keep the main reference in the most specific matching folder and add cross-links from the broader indexes.
+Use the target output path supplied by the user. If none is provided, follow
+the repository's existing documentation structure and place the reference
+near the most relevant material. Do not treat an agent's skill-installation
+directory as a destination for generated notes. Add navigation links where
+they will help readers discover the reference.
 
 ## Expected outputs
 
@@ -40,7 +38,8 @@ If a video meaningfully spans multiple topics, keep the main reference in the mo
 
 ## Fetching YouTube content
 
-Don't fetch YouTube URLs with WebFetch or WebSearch: YouTube requires browser rendering and blocks static fetchers. Use `yt-dlp` via the Bash tool to extract metadata and transcripts locally.
+Use `yt-dlp` locally to extract YouTube metadata and transcripts; static page
+fetchers are not suitable for downloading the video transcript.
 
 **Always pass `--cookies-from-browser brave` on every `yt-dlp` call (default, not a fallback).** Without it, subtitle downloads routinely fail with `HTTP Error 429: Too Many Requests`, and retries, sleeps, and alternate player clients (e.g. `web_safari`) do not help. Reading the user's logged-in Brave session fixes it on the first attempt.
 
@@ -64,11 +63,15 @@ Cookie rules:
 - macOS may show a Keychain prompt on first use; the user must approve it.
 - Don't loop on 429 without cookies; add the flag instead.
 
-### Whisper pass (default: source of truth, captions verify)
+### Whisper pass (recommended where available; captions verify)
 
-Always run both transcripts. YouTube auto-captions mangle product names and jargon (e.g. "scorers" → "estimates", "harnesses" → "tools"), so the local Whisper transcript is the source of truth and the VTT captions are the cross-check.
+When local Whisper is available, run both transcripts. YouTube auto-captions
+can mangle product names and jargon, so use the local Whisper transcript as
+the source of truth and the VTT captions as a cross-check. The documented
+`mlx-whisper` example is for Apple Silicon; use an appropriate local Whisper
+backend on other systems or fall back to captions and note the limitation.
 
-- Start Whisper in the background first (`run_in_background`), then fetch metadata + captions while it runs.
+- Start Whisper as a concurrent task when the harness supports it, then fetch metadata and captions while it runs. Otherwise, run the steps sequentially.
 - Use the Whisper text for all concept coverage, names, and quotes.
 - Use the cleaned VTT as verification: it has no hallucinations, so diff for segments Whisper dropped, looped, or invented (e.g. a stray "Music" at the start or "Thank you" at the end).
 - If Whisper and captions disagree on a name or number, prefer Whisper, and mark unverifiable names as "as heard" in the reference.

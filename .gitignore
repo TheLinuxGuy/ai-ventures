@@ -1,1 +1,6 @@
 .DS_Store
+
+# Generated workspace installs of canonical skills
+/.claude/skills/
+/.agents/skills/
+/.github/skills/
