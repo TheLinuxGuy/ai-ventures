@@ -12,7 +12,8 @@ These tools overlap, but they have different roles: the editor is where I work, 
 - **AI coding harnesses:** GitHub Copilot in VS Code, Claude Code, and OpenAI Codex. Each can work with a repository, but they have separate session histories, settings, and permission models.
 - **Other Claude surfaces:** Claude's macOS app and Chrome extension for work that does not always start in a code editor or terminal.
 - **Reusable agent capabilities:** shared skills, plus harness-specific plugins and MCP integrations such as Context7. The [shared skills guide](skills/README.md) explains installation across Claude, Codex, and Copilot.
-- **Local model downloads:** [GGUF, MLX, and NVFP4 local model reference](local-ai-model-formats-reference.md) for choosing quantization, format, runtime, and hardware-compatible model files.
+- **Local model downloads:** [GGUF, MLX, and NVFP4 local model reference](ai-tooling/references/local-ai-model-formats-reference.md) for choosing quantization, format, runtime, and hardware-compatible model files.
+- **Local model performance:** [Basalt vs. Strata reference](ai-tooling/references/basalt-strata-qwen-flash-next-reference.md) for evaluating expert-routing tradeoffs and task-level speed on Qwen 3.8 Flash-Next.
 
 See [AI harnesses: sessions, storage, and sync](ai-harnesses.md) for a high-level explanation of harnesses and a practical comparison of where their conversations and settings live, how cleanup works, and how to check whether history is synced.
 
@@ -75,21 +76,21 @@ Add this to your vscode, close the file, then open command palette in vscode ":>
 
 I now use Claude Pro across multiple surfaces (CLI, macOS app, and Chrome extension).
 
-- Centralized setup, usage guidance, and cross-device config: [`claude/README.md`](claude/README.md)
-- Shared CLI config for device sync: [`claude/settings.json`](claude/settings.json)
-- Global instructions loaded by every session: [`claude/CLAUDE.md`](claude/CLAUDE.md)
-- Advanced course reference (chapter-by-chapter): [`claude/claude-code-advanced-course-reference.md`](claude/claude-code-advanced-course-reference.md)
-- Beginner tutorial reference (plugins, MCP, tips): [`claude/claude-code-beginner-tutorial-reference.md`](claude/claude-code-beginner-tutorial-reference.md)
-- Token hacks reference (cost/context optimization): [`claude/claude-code-token-hacks-reference.md`](claude/claude-code-token-hacks-reference.md)
-- Limits optimization reference (session/project/config tactics): [`claude/claude-code-limits-optimization-reference.md`](claude/claude-code-limits-optimization-reference.md)
-- Context audit reference (baseline + cleanup workflow): [`claude/claude-code-context-audit-reference.md`](claude/claude-code-context-audit-reference.md)
-- Elephant-Goldfish Model reference (spec-driven plan → review → drift workflow): [`claude/claude-code-elephant-goldfish-model-reference.md`](claude/claude-code-elephant-goldfish-model-reference.md)
-- Cloud software factory reference (Warp: sandboxed, code-defined, self-improving agent pipelines): [`claude/cloud-software-factory-warp-reference.md`](claude/cloud-software-factory-warp-reference.md)
-- Trust pyramid reference (lint rules, architecture and verification so agents can merge their own PRs): [`claude/all-code-is-slop-trust-pyramid-reference.md`](claude/all-code-is-slop-trust-pyramid-reference.md)
-- Plugins index and guides: [`claude/plugins/README.md`](claude/plugins/README.md)
-- Codex plugin guide: [`claude/plugins/codex-chatgpt.md`](claude/plugins/codex-chatgpt.md)
+- Centralized setup, usage guidance, and cross-device config: [`ai-tooling/claude/README.md`](ai-tooling/claude/README.md)
+- Shared CLI config for device sync: [`ai-tooling/claude/settings.json`](ai-tooling/claude/settings.json)
+- Global instructions loaded by every session: [`ai-tooling/claude/CLAUDE.md`](ai-tooling/claude/CLAUDE.md)
+- Advanced course reference (chapter-by-chapter): [`ai-tooling/references/claude-code-advanced-course-reference.md`](ai-tooling/references/claude-code-advanced-course-reference.md)
+- Beginner tutorial reference (plugins, MCP, tips): [`ai-tooling/references/claude-code-beginner-tutorial-reference.md`](ai-tooling/references/claude-code-beginner-tutorial-reference.md)
+- Token hacks reference (cost/context optimization): [`ai-tooling/references/claude-code-token-hacks-reference.md`](ai-tooling/references/claude-code-token-hacks-reference.md)
+- Limits optimization reference (session/project/config tactics): [`ai-tooling/references/claude-code-limits-optimization-reference.md`](ai-tooling/references/claude-code-limits-optimization-reference.md)
+- Context audit reference (baseline + cleanup workflow): [`ai-tooling/references/claude-code-context-audit-reference.md`](ai-tooling/references/claude-code-context-audit-reference.md)
+- Elephant-Goldfish Model reference (spec-driven plan → review → drift workflow): [`ai-tooling/references/claude-code-elephant-goldfish-model-reference.md`](ai-tooling/references/claude-code-elephant-goldfish-model-reference.md)
+- Cloud software factory reference (Warp: sandboxed, code-defined, self-improving agent pipelines): [`ai-tooling/references/cloud-software-factory-warp-reference.md`](ai-tooling/references/cloud-software-factory-warp-reference.md)
+- Trust pyramid reference (lint rules, architecture and verification so agents can merge their own PRs): [`ai-tooling/references/all-code-is-slop-trust-pyramid-reference.md`](ai-tooling/references/all-code-is-slop-trust-pyramid-reference.md)
+- Plugins index and guides: [`ai-tooling/claude/plugins/README.md`](ai-tooling/claude/plugins/README.md)
+- Codex plugin guide: [`ai-tooling/claude/plugins/codex-chatgpt.md`](ai-tooling/claude/plugins/codex-chatgpt.md)
 - Shared agent skills and installer: [`skills/README.md`](skills/README.md)
-- Rules index (global session behaviors): [`claude/rules/README.md`](claude/rules/README.md)
+- Rules index (global session behaviors): [`ai-tooling/claude/rules/README.md`](ai-tooling/claude/rules/README.md)
 
 ## Shared agent skills
 

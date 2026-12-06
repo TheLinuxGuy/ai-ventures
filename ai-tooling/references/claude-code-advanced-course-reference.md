@@ -36,7 +36,7 @@ This file converts the full 3-hour advanced course into a structured reference y
 
 ## Overlap with existing 9 hacks notes
 
-This course overlaps heavily with the quick tips in [claude/README.md](claude/README.md):
+This course overlaps heavily with the quick tips in [Claude setup and workflow notes](../claude/README.md):
 - Skills and Skill Creator strategy
 - Sub-agents and team parallelization
 - Context management patterns
@@ -384,8 +384,8 @@ Recommended usage:
 
 ## Suggested companion files in this repository
 
-- Quick tactics: [claude/README.md](claude/README.md)
-- Shared cross-device settings: [claude/settings.json](claude/settings.json)
+- Quick tactics: [Claude setup and workflow notes](../claude/README.md)
+- Shared cross-device settings: [Claude settings](../claude/settings.json)
 
 ## Notes
 

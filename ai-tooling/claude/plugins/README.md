@@ -14,8 +14,8 @@ This folder tracks plugin-specific references for Claude Code workflows.
 
 ## Companion video references
 
-- Video reference 1 (Chase AI): [codex-plugin-claude-code-ai-god-reference.md](codex-plugin-claude-code-ai-god-reference.md)
-- Video reference 2 (Nate Herk): [codex-just-10xd-claude-code-projects-reference.md](codex-just-10xd-claude-code-projects-reference.md)
+- Video reference 1 (Chase AI): [codex-plugin-claude-code-ai-god-reference.md](../../references/plugins/codex-plugin-claude-code-ai-god-reference.md)
+- Video reference 2 (Nate Herk): [codex-just-10xd-claude-code-projects-reference.md](../../references/plugins/codex-just-10xd-claude-code-projects-reference.md)
 
 ## Notes
 

@@ -30,5 +30,5 @@ On non-Synology machines, re-run the tool that installed the rule (e.g. `npx ctx
 - **Installed by:** `npx ctx7 setup`
 - **Local path:** `~/.claude/rules/context7.md`
 - **Purpose:** Tells Claude to use the `ctx7` CLI to fetch current library documentation instead of relying on training data. Activates automatically when the user asks about any library, framework, SDK, API, or CLI tool.
-- **Companion skill:** [`../skills/find-docs/SKILL.md`](../skills/find-docs/SKILL.md)
+- **Companion skill:** [`../../../skills/find-docs/SKILL.md`](../../../skills/find-docs/SKILL.md)
 - **CLI reference:** https://context7.com/docs/clients/cli#query-library-documentation

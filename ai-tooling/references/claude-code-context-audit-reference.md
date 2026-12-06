@@ -207,7 +207,7 @@ Recommended combined usage:
 
 ## Companion files
 
-- General setup and Claude workflow notes: [claude/README.md](README.md)
+- General setup and Claude workflow notes: [Claude setup](../claude/README.md)
 - Broader token tactics: [claude/claude-code-token-hacks-reference.md](claude-code-token-hacks-reference.md)
 - Limits model and session architecture tactics: [claude/claude-code-limits-optimization-reference.md](claude-code-limits-optimization-reference.md)
 - Beginner setup baseline: [claude/claude-code-beginner-tutorial-reference.md](claude-code-beginner-tutorial-reference.md)

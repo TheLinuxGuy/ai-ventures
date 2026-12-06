@@ -41,7 +41,7 @@ Primary overlap targets:
 - `claude/claude-code-token-hacks-reference.md` (plan mode before execution, sub-agent overhead)
 - `claude/README.md` (§8 open-ended plan-mode prompts, §7 agent teams)
 - `claude/claude-code-beginner-tutorial-reference.md` (Superpowers brainstorming skill)
-- Repo root: [`gsd-framework.md`](../gsd-framework.md), [`bmad-framework-quirks.md`](../bmad-framework-quirks.md) (other structured planning frameworks)
+- Repo root: [`gsd-framework.md`](../../gsd-framework.md), [`bmad-framework-quirks.md`](../../bmad-framework-quirks.md) (other structured planning frameworks)
 
 How this reference differs:
 
@@ -193,9 +193,9 @@ When to use EGM:
 - [claude/claude-code-advanced-course-reference.md](claude-code-advanced-course-reference.md)
 - [claude/claude-code-token-hacks-reference.md](claude-code-token-hacks-reference.md)
 - [claude/claude-code-beginner-tutorial-reference.md](claude-code-beginner-tutorial-reference.md)
-- [claude/README.md](README.md)
-- [gsd-framework.md](../gsd-framework.md)
-- [bmad-framework-quirks.md](../bmad-framework-quirks.md)
+- [Claude setup](../claude/README.md)
+- [gsd-framework.md](../../gsd-framework.md)
+- [bmad-framework-quirks.md](../../bmad-framework-quirks.md)
 
 ## Notes and caveats
 

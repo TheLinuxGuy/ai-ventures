@@ -6,10 +6,10 @@ set -euo pipefail
 # Skills are installed separately with scripts/install-skills.sh.
 #
 # Usage:
-#   ./claude/sync-global-assets.sh
-#   ./claude/sync-global-assets.sh /custom/runtime-dir
-#   ./claude/sync-global-assets.sh --clean
-#   ./claude/sync-global-assets.sh /custom/runtime-dir --clean
+#   ./ai-tooling/claude/sync-global-assets.sh
+#   ./ai-tooling/claude/sync-global-assets.sh /custom/runtime-dir
+#   ./ai-tooling/claude/sync-global-assets.sh --clean
+#   ./ai-tooling/claude/sync-global-assets.sh /custom/runtime-dir --clean
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SRC_PLUGINS_DIR="$SCRIPT_DIR/plugins"

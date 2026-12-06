@@ -217,4 +217,4 @@ Tactical vs strategic:
 - **As heard, unverified:** "Bombadil" (property-based UI testing library), "Dune" directory names (`electron-renderer`/`electron-main`), "Cindy" and her tweet, "Brett Taylor" (likely Bret Taylor; mentioned only as an anecdote and not used here), "Asian UIs" (likely agent UIs).
 - **Numbers:** the 3,000 PRs figure is from the talk's opening; 11,000 PRs/month, ~0.5% revert rate and 227 contributors (October) are from later chapters and the description.
 - Speaker is employed by the vendor behind the example product; results are self-reported and specific to an Electron desktop app. The principles transfer; thresholds do not.
-- Not Claude-specific. Lives in `claude/` as general agent-workflow guidance per the repo routing rules, alongside the Warp software factory reference.
+- Not Claude-specific. It lives in `ai-tooling/references/` as general agent-workflow guidance alongside the Warp software factory reference.

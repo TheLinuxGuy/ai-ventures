@@ -41,7 +41,7 @@ Primary overlap targets:
 - [`claude-code-elephant-goldfish-model-reference.md`](claude-code-elephant-goldfish-model-reference.md): spec-driven planning; the Q&A advice to build from specs matches EGM
 - [`claude-code-advanced-course-reference.md`](claude-code-advanced-course-reference.md): skills, sub-agents, orchestration at the single-developer level
 - [`claude-code-token-hacks-reference.md`](claude-code-token-hacks-reference.md) and [`claude-code-limits-optimization-reference.md`](claude-code-limits-optimization-reference.md): per-session cost control; this talk covers cost control at the org level
-- [`plugins/README.md`](plugins/README.md): Codex plugin notes (one example of multi-agent/tool mixing)
+- [`plugins/README.md`](../claude/plugins/README.md): Codex plugin notes (one example of multi-agent/tool mixing)
 
 How this reference differs:
 
@@ -204,4 +204,4 @@ Tactical vs strategic:
 - Terminology and quotes were corrected against a local Whisper (`mlx-community/whisper-large-v3-turbo`) transcription of the audio, which replaced the garbled YouTube auto-captions (e.g. "estimates" → scorers, "launches" → runs, "tools" → harnesses).
 - Remaining uncertainty: the benchmark demo model names ("GLM53 Flash", "GPT56 Sol") are as heard and not verified; Whisper writes "Cloud Code" where Claude Code is meant.
 - Speaker is a vendor; the principles transfer, but the demo features are Warp Factories-specific and not verified here.
-- This is not Claude-specific. It lives in `claude/` as general agent-workflow guidance per the repo routing rules.
+- This is not Claude-specific. It lives in `ai-tooling/references/` as general agent-workflow guidance.

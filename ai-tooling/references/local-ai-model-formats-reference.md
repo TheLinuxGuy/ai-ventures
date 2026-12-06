@@ -31,7 +31,7 @@ Use this guide to choose a local AI model file that fits the available memory an
 
 ## Overlap with existing notes
 
-- Existing repository coverage: [README.md](README.md) explains AI harnesses and [ai-harnesses.md](ai-harnesses.md) explains that a model and a harness are separate components.
+- Existing repository coverage: [README.md](../../README.md) explains AI harnesses and [ai-harnesses.md](../../ai-harnesses.md) explains that a model and a harness are separate components.
 - Overlap: Both discuss local AI as a runtime choice rather than a repository implementation detail.
 - Distinction: The existing notes cover harness sessions, storage, and sync. This file is a tactical model-selection guide for Hugging Face downloads and local runtimes.
 
@@ -124,8 +124,9 @@ Use this guide to choose a local AI model file that fits the available memory an
 
 ## Companion files
 
-- Repository overview: [README.md](README.md)
-- Harness model-versus-harness distinction: [ai-harnesses.md](ai-harnesses.md)
+- Repository overview: [README.md](../../README.md)
+- Harness model-versus-harness distinction: [ai-harnesses.md](../../ai-harnesses.md)
+- Engine comparison and benchmark guidance: [Basalt vs. Strata for Qwen 3.8 Flash-Next](basalt-strata-qwen-flash-next-reference.md)
 
 ## Notes and caveats
 

@@ -30,8 +30,8 @@ Practical chapter-by-chapter reference for Chase AI's first-look walkthrough of 
 
 | Topic | This file | Existing coverage |
 |---|---|---|
-| Plugin install sequence | Video walkthrough with practical setup flow | [codex-chatgpt.md](codex-chatgpt.md) canonical command reference |
-| Adversarial review behavior | Detailed demo observations and findings format | [codex-chatgpt.md](codex-chatgpt.md) command purpose and flags |
+| Plugin install sequence | Video walkthrough with practical setup flow | [codex-chatgpt.md](../../claude/plugins/codex-chatgpt.md) canonical command reference |
+| Adversarial review behavior | Detailed demo observations and findings format | [codex-chatgpt.md](../../claude/plugins/codex-chatgpt.md) command purpose and flags |
 | Opus + Codex pairing | Tactical model-combination examples | [../claude-code-advanced-course-reference.md](../claude-code-advanced-course-reference.md) strategic multi-agent patterns |
 
 Use this file for implementation-oriented interpretation of the first video demo.
@@ -103,9 +103,9 @@ Use this file for implementation-oriented interpretation of the first video demo
 
 ## Companion files
 
-- Canonical plugin command guide: [codex-chatgpt.md](codex-chatgpt.md)
+- Canonical plugin command guide: [codex-chatgpt.md](../../claude/plugins/codex-chatgpt.md)
 - Video reference 2: [codex-just-10xd-claude-code-projects-reference.md](codex-just-10xd-claude-code-projects-reference.md)
-- Claude setup and navigation: [../README.md](../README.md)
+- Claude setup and navigation: [Claude setup](../../claude/README.md)
 
 ## Notes and caveats
 

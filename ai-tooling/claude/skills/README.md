@@ -1,6 +1,6 @@
 # Claude skills location retired
 
-Skills are maintained once in the repository's shared [`skills/` directory](../../skills/README.md)
+Skills are maintained once in the repository's shared [`skills/` directory](../../../skills/README.md)
 and can be installed into Claude Code with:
 
 ```bash
@@ -8,4 +8,4 @@ and can be installed into Claude Code with:
 ```
 
 Claude-specific rules, plugins, settings, and MCP configuration remain under
-`claude/`.
+[`ai-tooling/claude/`](../).

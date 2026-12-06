@@ -30,8 +30,8 @@ Practical chapter-by-chapter reference for Nate Herk's Codex plugin workflow ana
 
 | Topic | This file | Existing coverage |
 |---|---|---|
-| Setup commands | How installation fits into workflow | [codex-chatgpt.md](codex-chatgpt.md) full command list |
-| Review vs adversarial review | Demo-driven comparison and outcomes | [codex-chatgpt.md](codex-chatgpt.md) command semantics |
+| Setup commands | How installation fits into workflow | [codex-chatgpt.md](../../claude/plugins/codex-chatgpt.md) full command list |
+| Review vs adversarial review | Demo-driven comparison and outcomes | [codex-chatgpt.md](../../claude/plugins/codex-chatgpt.md) command semantics |
 | Multi-model strategy | Tactical "use both" guidance | [../claude-code-advanced-course-reference.md](../claude-code-advanced-course-reference.md) strategic orchestration |
 
 Use this file when deciding how to combine Codex and Claude in production workflows.
@@ -158,9 +158,9 @@ Use this file when deciding how to combine Codex and Claude in production workfl
 
 ## Companion files
 
-- Canonical plugin reference: [codex-chatgpt.md](codex-chatgpt.md)
+- Canonical plugin reference: [codex-chatgpt.md](../../claude/plugins/codex-chatgpt.md)
 - Video reference 1: [codex-plugin-claude-code-ai-god-reference.md](codex-plugin-claude-code-ai-god-reference.md)
-- Claude overview docs: [../README.md](../README.md)
+- Claude setup and navigation: [Claude setup](../../claude/README.md)
 
 ## Notes and caveats
 

@@ -6,9 +6,9 @@ This folder stores Claude-related setup, customizations, and usage notes so I ca
 
 - `settings.json`: canonical Claude CLI settings to reuse across devices.
 - `CLAUDE.md`: repository-managed source for global Claude instructions.
-- Plugins index: [`claude/plugins/README.md`](plugins/README.md)
-- Shared skills index: [`skills/README.md`](../skills/README.md)
-- Rules index: [`claude/rules/README.md`](rules/README.md)
+- Plugins index: [`plugins/README.md`](plugins/README.md)
+- Shared skills index: [`skills/README.md`](../../skills/README.md)
+- Rules index: [`rules/README.md`](rules/README.md)
 - Notes for software in my Claude Pro setup:
   - Claude CLI
   - Claude macOS app
@@ -73,8 +73,8 @@ ls -la ~/.claude
 5. Sync repository-managed global Claude instructions and plugins into `~/.claude`:
 
 ```bash
-cp claude/settings.json ~/.claude/settings.json
-./claude/sync-global-assets.sh "$HOME/.claude"
+cp ai-tooling/claude/settings.json ~/.claude/settings.json
+./ai-tooling/claude/sync-global-assets.sh "$HOME/.claude"
 ```
 
 6. Install MCP servers — these are stored in `~/.claude.json` (personal, not synced) and must be re-run on each machine:
@@ -100,7 +100,7 @@ ls -la ~/.claude/skills
 
 ```bash
 ./scripts/install-skills.sh --harness all --scope user --force
-./claude/sync-global-assets.sh "$HOME/.claude"
+./ai-tooling/claude/sync-global-assets.sh "$HOME/.claude"
 ```
 
 > Note: memories (stored in `~/.claude/projects/*/memory/`) are **not synced** on this path.
@@ -122,7 +122,7 @@ When prompted:
 - Agent → **Claude Code**
 
 This installs two things into `~/.claude/`:
-- `skills/find-docs/` — Context7's skill for doc lookups; the repository-managed source is [`skills/find-docs/SKILL.md`](../skills/find-docs/SKILL.md)
+- `skills/find-docs/` — Context7's skill for doc lookups; the repository-managed source is [`skills/find-docs/SKILL.md`](../../skills/find-docs/SKILL.md)
 - `rules/context7.md` — rule that tells Claude when and how to use it → [claude/rules/context7.md](rules/context7.md)
 
 See [claude/rules/README.md](rules/README.md) for an explanation of what rules are and how they differ from `CLAUDE.md`.
@@ -141,13 +141,13 @@ claude mcp list
 
 > If `npx ctx7 setup` has already installed a different `find-docs` skill, the repository installer will report a conflict rather than overwrite it; review the versions before using `--force`.
 >
-> See also: [Beginner tutorial reference §Context7](claude-code-beginner-tutorial-reference.md), [shared find-docs skill](../skills/find-docs/SKILL.md), and [Context7 CLI reference](https://context7.com/docs/clients/cli#query-library-documentation).
+> See also: [Beginner tutorial reference §Context7](../references/claude-code-beginner-tutorial-reference.md), [shared find-docs skill](../../skills/find-docs/SKILL.md), and [Context7 CLI reference](https://context7.com/docs/clients/cli#query-library-documentation).
 
 ---
 
 ### Other recommended plugins
 
-See [Beginner tutorial reference §Tip 2 — Plugins](claude-code-beginner-tutorial-reference.md) for Playwright and Superpowers setup.
+See [Beginner tutorial reference §Tip 2 — Plugins](../references/claude-code-beginner-tutorial-reference.md) for Playwright and Superpowers setup.
 
 Codex plugin guide and command reference:
 - [claude/plugins/codex-chatgpt.md](plugins/codex-chatgpt.md)
@@ -226,21 +226,21 @@ Note:
 
 Reference video: https://www.youtube.com/watch?v=XkSBO-CZDFs
 
-Related full-course reference: [claude/claude-code-advanced-course-reference.md](claude-code-advanced-course-reference.md)
+Related full-course reference: [claude-code-advanced-course-reference.md](../references/claude-code-advanced-course-reference.md)
 
-Beginner tutorial reference: [claude/claude-code-beginner-tutorial-reference.md](claude-code-beginner-tutorial-reference.md)
+Beginner tutorial reference: [claude-code-beginner-tutorial-reference.md](../references/claude-code-beginner-tutorial-reference.md)
 
-Token hacks reference (cost/context optimization): [claude/claude-code-token-hacks-reference.md](claude-code-token-hacks-reference.md)
+Token hacks reference (cost/context optimization): [claude-code-token-hacks-reference.md](../references/claude-code-token-hacks-reference.md)
 
-Limits optimization reference (session/project/config tactics): [claude/claude-code-limits-optimization-reference.md](claude-code-limits-optimization-reference.md)
+Limits optimization reference (session/project/config tactics): [claude-code-limits-optimization-reference.md](../references/claude-code-limits-optimization-reference.md)
 
-Context audit reference (baseline + cleanup workflow): [claude/claude-code-context-audit-reference.md](claude-code-context-audit-reference.md)
+Context audit reference (baseline + cleanup workflow): [claude-code-context-audit-reference.md](../references/claude-code-context-audit-reference.md)
 
-Elephant-Goldfish Model reference (Google's spec-driven plan → review → drift workflow): [claude-code-elephant-goldfish-model-reference.md](claude-code-elephant-goldfish-model-reference.md)
+Elephant-Goldfish Model reference (Google's spec-driven plan → review → drift workflow): [claude-code-elephant-goldfish-model-reference.md](../references/claude-code-elephant-goldfish-model-reference.md)
 
-Cloud software factory reference (Warp: sandboxed, code-defined, self-improving agent pipelines for teams): [cloud-software-factory-warp-reference.md](cloud-software-factory-warp-reference.md)
+Cloud software factory reference (Warp: sandboxed, code-defined, self-improving agent pipelines for teams): [cloud-software-factory-warp-reference.md](../references/cloud-software-factory-warp-reference.md)
 
-Trust pyramid reference (lint rules, architecture and verification so agents can merge their own PRs): [all-code-is-slop-trust-pyramid-reference.md](all-code-is-slop-trust-pyramid-reference.md)
+Trust pyramid reference (lint rules, architecture and verification so agents can merge their own PRs): [all-code-is-slop-trust-pyramid-reference.md](../references/all-code-is-slop-trust-pyramid-reference.md)
 
 These notes are based on the video highlights and should be treated as workflow guidance. For command availability and current behavior, verify in Claude Code with `/help`.
 
@@ -406,6 +406,6 @@ How this section is intended to be used:
 
 ## Ongoing maintenance
 
-- Treat `claude/settings.json` in this repo as source of truth.
+- Treat `ai-tooling/claude/settings.json` in this repo as source of truth.
 - After changing local settings on one device, copy the updated file here and sync to other devices.
 - Add dated notes for any new hooks, plugins, or workflow conventions.

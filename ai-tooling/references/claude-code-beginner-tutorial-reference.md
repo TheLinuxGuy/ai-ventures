@@ -24,10 +24,10 @@ Practical chapter-by-chapter reference for the Tech With Tim beginner tutorial. 
 
 | Topic | This file | Existing coverage |
 |---|---|---|
-| CLAUDE.md setup | Full walkthrough | [README.md](README.md) §CLAUDE.md behavior |
-| `/model` command | Model switching | [README.md](README.md) tip 1 |
-| `/compact` command | Context compaction | [README.md](README.md) tip 4 |
-| MCP servers | GitHub MCP setup | [README.md](README.md) tip 5 |
+| CLAUDE.md setup | Full walkthrough | [Claude setup](../claude/README.md) §CLAUDE.md behavior |
+| `/model` command | Model switching | [Claude setup](../claude/README.md) tip 1 |
+| `/compact` command | Context compaction | [Claude setup](../claude/README.md) tip 4 |
+| MCP servers | GitHub MCP setup | [Claude setup](../claude/README.md) tip 5 |
 | Sub-agents | Via Superpowers plugin | [claude-code-advanced-course-reference.md](claude-code-advanced-course-reference.md) |
 
 Use **this file** for setup orientation and plugin installation. Use the advanced reference for orchestration, pipelines, and security patterns.
@@ -166,6 +166,6 @@ You can install plugins at project level (one project only) or global/user level
 
 ## Companion files
 
-- Daily tactics: [claude/README.md](README.md)
+- Daily tactics: [Claude setup](../claude/README.md)
 - Advanced patterns (orchestration, agents, pipelines): [claude/claude-code-advanced-course-reference.md](claude-code-advanced-course-reference.md)
-- Settings: [claude/settings.json](settings.json)
+- Settings: [Claude settings](../claude/settings.json)

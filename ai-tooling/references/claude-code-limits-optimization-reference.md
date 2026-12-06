@@ -170,7 +170,7 @@ Recommended combined usage:
 ## Companion files
 
 - Broader token playbook: [claude/claude-code-token-hacks-reference.md](claude-code-token-hacks-reference.md)
-- General Claude setup and workflow notes: [claude/README.md](README.md)
+- General Claude setup and workflow notes: [Claude setup](../claude/README.md)
 - Beginner baseline: [claude/claude-code-beginner-tutorial-reference.md](claude-code-beginner-tutorial-reference.md)
 - Advanced orchestration patterns: [claude/claude-code-advanced-course-reference.md](claude-code-advanced-course-reference.md)
 
