@@ -8,10 +8,11 @@ This repo is a personal, public space where I’m collecting notes, experiments,
 
 These tools overlap, but they have different roles: the editor is where I work, an AI harness manages an agent's context and access to tools, and a model generates responses. My current setup includes:
 
-- **Editor and source control:** VS Code, Git, and GitHub.
+- **Editor and source control:** [VS Code](vscode/README.md), Git, and GitHub.
 - **AI coding harnesses:** GitHub Copilot in VS Code, Claude Code, and OpenAI Codex. Each can work with a repository, but they have separate session histories, settings, and permission models.
 - **Other Claude surfaces:** Claude's macOS app and Chrome extension for work that does not always start in a code editor or terminal.
 - **Reusable agent capabilities:** shared skills, plus harness-specific plugins and MCP integrations such as Context7. The [shared skills guide](skills/README.md) explains installation across Claude, Codex, and Copilot.
+- **Local model downloads:** [GGUF, MLX, and NVFP4 local model reference](local-ai-model-formats-reference.md) for choosing quantization, format, runtime, and hardware-compatible model files.
 
 See [AI harnesses: sessions, storage, and sync](ai-harnesses.md) for a high-level explanation of harnesses and a practical comparison of where their conversations and settings live, how cleanup works, and how to check whether history is synced.
 
