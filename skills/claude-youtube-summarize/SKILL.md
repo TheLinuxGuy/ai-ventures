@@ -94,7 +94,8 @@ mlx_whisper /tmp/yt_audio/talk.wav --model mlx-community/whisper-large-v3-turbo 
 
 - Seed `--initial-prompt` with names and jargon from the video title and description to improve spelling.
 - Whisper still writes "Cloud Code" for Claude Code; fix by hand.
-- Delete `/tmp/yt_audio` when done.
+- Keep the local transcript available while drafting and cross-checking the chapter summaries.
+- Delete the audio and temporary transcript files when the paraphrased reference is complete.
 
 Parse `/tmp/yt_meta.json` for: `.title`, `.uploader`, `.duration_string`, `.upload_date`, `.chapters[]` (title + start_time).
 Use the Whisper transcript as the source for all concept coverage; use the cleaned VTT only to cross-check it.
@@ -116,6 +117,8 @@ Use the Whisper transcript as the source for all concept coverage; use the clean
      - Prerequisites
      - When to use
      - Example
+   - Write the chapter summaries in your own words; do not reproduce the transcript verbatim.
+   - If both transcripts are available, keep the chapter summary and concepts Whisper-based and use the VTT only for verification.
 5. Merge overlaps.
    - Compare existing docs and avoid duplicate sections.
    - Add a compact overlap section explaining what is tactical versus strategic.
@@ -137,18 +140,21 @@ Use the Whisper transcript as the source for all concept coverage; use the clean
 - Practical implementation checklist
 - Companion files
 - Notes and caveats
+  - Transcript source and caveats
 
 ## Quality checklist
 
 - Covers every chapter from the source metadata.
 - Every chapter includes prerequisites, when-to-use, and example.
+- Chapter summaries are paraphrased and do not reproduce the transcript verbatim.
+- Whisper and VTT cross-check findings are recorded under caveats.
 - Overlap with existing docs is merged or clearly called out.
 - Links are valid and navigation is easy.
 - Output is readable in browser markdown renderers.
 
 ## Constraints
 
-- Do not copy long transcript passages verbatim.
+- Use the transcript as source material, not as content to reproduce. Write concise paraphrased summaries instead.
 - Prefer paraphrased, actionable summaries.
 
 ## Example invocation prompt

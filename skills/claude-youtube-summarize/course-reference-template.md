@@ -53,6 +53,7 @@ Source video: <URL>
 - <path 1>
 - <path 2>
 
-## Notes
+## Notes and caveats
 
-- <caveats and version checks>
+- Transcript source and methodology: <Whisper, captions, or other sources used to develop the paraphrased summary>
+- Caveats and version checks: <cross-check findings and limitations>
