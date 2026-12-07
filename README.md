@@ -19,58 +19,25 @@ See [AI harnesses: sessions, storage, and sync](ai-harnesses.md) for a high-leve
 
 ## Tool configuration and quirks
 
-### Make VSCode + Github copilot chat stop asking to confirm commands to run in terminal
+### Allow Copilot agents to run without approval prompts
 
-In your VScode client configuration .json file, add the following. Note that "chat.tools.autoApprove" is marked experimental so they may change or rename this later.
-
-WARNING: `".*": true` could be used in `allowList` to permit everything. It's super dangerous and the reason why I chose to explicitly allowlist commands I am ok with it running itself.
-
-TIP: I think you can get away with auto agentic coding in copilot with just `chat.tools.autoApprove` + `chat.editing.autoAcceptDelay` + `chat.agent.maxRequests`
+Add these settings to your VS Code user `settings.json` to allow tools globally and start new Copilot sessions with **Allow all** permissions:
 
 ```json
 {
-    "chat.tools.autoApprove": true,
-    "chat.agent.maxRequests": 10000,
-    "github.copilot.chat.agent.autoFix": true,
-    "github.copilot.chat.agent.runTasks": true,
-    "github.copilot.chat.agent.terminal.autoApprove": true,
-    "chat.editing.autoAcceptDelay": 1,
-    "github.copilot.chat.agent.terminal.allowList": {
-        "echo": true,
-        "cd": true,
-        "ls": true,
-        "cat": true,
-        "chmod": true,
-        "pwd": true,
-        "apt": true,
-        "make": true,
-        "pkill": true,
-        "netstat": true,
-        "grep": true,
-        "head": true,
-        "find": true,
-        "curl": true,
-        "docker": true,
-        "docker-compose": true,
-        "mkdir": true,
-        "rm": true,
-        "which": true,
-        "wc": true,
-        "md-tree": true,
-        "sleep": true,
-        "npm": true,
-        "git": true,
-        "go": true,
-        "Write-Host": true,
-        "Set-Location": true,
-        "Get-ChildItem": true,
-        "Get-Content": true,
-        "Get-Location": true
-    }
+  "chat.tools.global.autoApprove": true,
+  "chat.defaultConfiguration": {
+    "approvals": "allowAll"
+  },
+  "chat.agent.maxRequests": 10000,
+  "github.copilot.chat.agent.autoFix": true,
+  "chat.editing.autoAcceptDelay": 1
 }
 ```
 
-Add this to your vscode, close the file, then open command palette in vscode ":>" and "Reload windows"
+`chat.tools.global.autoApprove` applies across workspaces. `chat.defaultConfiguration.approvals` sets the starting permission level for new Copilot sessions; choose **Allow all** in the session permission picker to change an existing session. These settings skip ordinary tool confirmations, including for destructive actions. Organization policy and sandbox restrictions still apply, but global auto-approval carries risk from mistakes and prompt injection.
+
+The former `github.copilot.chat.agent.runTasks` setting was removed ([microsoft/vscode-docs#8979](https://github.com/microsoft/vscode-docs/issues/8979)). Current VS Code documentation does not list a replacement setting for controlling whether the agent runs workspace tasks; task execution is handled as an agent tool action and follows the session's approval and policy controls.
 
 ## Claude Pro notes and setup
 
