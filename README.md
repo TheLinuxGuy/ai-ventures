@@ -14,6 +14,7 @@ These tools overlap, but they have different roles: the editor is where I work, 
 - **Reusable agent capabilities:** shared skills, plus harness-specific plugins and MCP integrations such as Context7. The [shared skills guide](skills/README.md) explains installation across Claude, Codex, and Copilot.
 - **Local model downloads:** [GGUF, MLX, and NVFP4 local model reference](ai-tooling/references/local-ai-model-formats-reference.md) for choosing quantization, format, runtime, and hardware-compatible model files.
 - **Local model performance:** [Basalt vs. Strata reference](ai-tooling/references/basalt-strata-qwen-flash-next-reference.md) for evaluating expert-routing tradeoffs and task-level speed on Qwen 3.8 Flash-Next.
+- **Local inference on Mac:** [Qwen 4 35B-A3B on a 16 GB Mac](ai-tooling/references/qwen4-35b-a3b-16gb-mac-reference.md) for memory budgeting, quantization, and context planning.
 
 See [AI harnesses: sessions, storage, and sync](ai-harnesses.md) for a high-level explanation of harnesses and a practical comparison of where their conversations and settings live, how cleanup works, and how to check whether history is synced.
 

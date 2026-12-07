@@ -70,9 +70,13 @@ fi
 grep -q 'local customization' "$COPILOT_SKILL/SKILL.md"
 
 echo "Test: --force updates source files and preserves destination-only files"
-HOME="$TEST_HOME" CLAUDE_CONFIG_DIR="$TEST_HOME/.claude" \
+FORCE_OUTPUT="$(
+  HOME="$TEST_HOME" CLAUDE_CONFIG_DIR="$TEST_HOME/.claude" \
   CODEX_HOME="$TEST_CODEX_HOME" COPILOT_HOME="$TEST_HOME/.copilot" \
-  "$INSTALLER" --harness copilot --scope user --force >/dev/null
+  "$INSTALLER" --harness copilot --scope user --force
+)"
+grep -q 'Installation complete (user scope, copilot harness):' <<< "$FORCE_OUTPUT"
+grep -q 'updated.*claude-youtube-summarize.*copilot/skills/claude-youtube-summarize' <<< "$FORCE_OUTPUT"
 cmp -s "$SOURCE_DIR/claude-youtube-summarize/SKILL.md" \
   "$COPILOT_SKILL/SKILL.md"
 cmp -s "$SOURCE_DIR/claude-youtube-summarize/course-reference-template.md" \

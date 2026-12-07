@@ -213,7 +213,11 @@ for source in "${SKILL_SOURCES[@]}"; do
   done
 done
 
-echo "Skill install plan ($SCOPE scope, $HARNESS harness):"
+if [[ "$DRY_RUN" == true ]]; then
+  echo "Dry-run plan ($SCOPE scope, $HARNESS harness):"
+else
+  echo "Skill install plan ($SCOPE scope, $HARNESS harness):"
+fi
 for index in "${!PLAN_SOURCES[@]}"; do
   printf '  %-8s %s -> %s\n' "${PLAN_STATES[$index]}" \
     "$(basename "${PLAN_SOURCES[$index]}")" "${PLAN_TARGETS[$index]}"
@@ -248,4 +252,17 @@ for index in "${!PLAN_SOURCES[@]}"; do
       exit 1
       ;;
   esac
+done
+
+echo "Installation complete ($SCOPE scope, $HARNESS harness):"
+for index in "${!PLAN_SOURCES[@]}"; do
+  state="${PLAN_STATES[$index]}"
+  case "$state" in
+    install) result="installed" ;;
+    update) result="updated" ;;
+    current) result="unchanged" ;;
+    linked) result="linked" ;;
+  esac
+  printf '  %-8s %s -> %s\n' "$result" \
+    "$(basename "${PLAN_SOURCES[$index]}")" "${PLAN_TARGETS[$index]}"
 done
